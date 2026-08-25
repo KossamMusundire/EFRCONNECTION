@@ -1,0 +1,2 @@
+recursive-include verifone_pos * 
+recursive-exclude verifone_pos *.pyc
