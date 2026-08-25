@@ -5,10 +5,13 @@ description = "ERPNext POS card payments via Verifone / eSocket.POS gateway"
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
-dependencies = []
+dependencies = ["requests>=2.31.0"]
 
 [build-system]
 requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
 
 [tool.bench.dev-dependencies]
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"
