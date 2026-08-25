@@ -113,12 +113,30 @@ ESOCKET_MOCK=true
 - Amount `99.99` → UNKNOWN  
 - Any other amount → APPROVED  
 
-## 2. Install the ERPNext app (Frappe Cloud custom app)
+## 2. Install the ERPNext app on Frappe Cloud
 
-Copy `apps/verifone_pos` into the site bench, then:
+Frappe Cloud pulls an app from the **root of its Git repository**. This repository
+contains both the app and the on-site gateway, so do not use this monorepo URL as
+the custom app URL. Publish `apps/verifone_pos` as its own repository, for example
+`https://github.com/<org>/verifone_pos`, and push the branch you want Cloud to use.
+
+One way to create that repository while preserving this app's history is:
+
+```powershell
+git subtree split --prefix apps/verifone_pos -b verifone-pos-cloud
+git push https://github.com/<org>/verifone_pos.git verifone-pos-cloud:main
+```
+
+In Frappe Cloud:
+
+1. Add the standalone app repository as a custom app.
+2. Select a branch compatible with the Frappe/ERPNext version on the site.
+3. Add the app to the site and deploy.
+
+For a self-hosted bench, the equivalent commands are:
 
 ```
-bench get-app /path/to/verifone_pos
+bench get-app https://github.com/<org>/verifone_pos.git
 bench --site your.site install-app verifone_pos
 bench --site your.site migrate
 ```

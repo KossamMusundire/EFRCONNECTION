@@ -1,0 +1,21 @@
+[project]
+name = "verifone_pos"
+version = "0.1.0"
+description = "ERPNext POS card payments via Verifone / eSocket.POS gateway"
+readme = "apps/verifone_pos/README.md"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "apps/verifone_pos"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["apps/verifone_pos"]
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"
